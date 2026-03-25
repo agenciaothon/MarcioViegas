@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linha Editorial — Ser Desenvolvimento Humano & Be Talks</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #111118;
+  --bg-card: #16161f;
+  --bg-card-hover: #1c1c28;
+  --accent: #c8a24e;
+  --accent-glow: rgba(200, 162, 78, 0.15);
+  --accent-subtle: rgba(200, 162, 78, 0.08);
+  --text-primary: #e8e4dc;
+  --text-secondary: #9a968e;
+  --text-muted: #5a574f;
+  --border: rgba(200, 162, 78, 0.12);
+  --border-strong: rgba(200, 162, 78, 0.25);
+  --red: #c45c5c;
+  --green: #5cc47a;
+  --blue: #5c8ec4;
+  --purple: #9a6dd7;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--accent); color: var(--bg-primary); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 8%;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.hero-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 30px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.2s;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.4s;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-sub {
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.6s;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 40px;
+  margin-top: 50px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.8s;
+}
+
+.hero-meta-item {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+.hero-meta-item span {
+  display: block;
+  color: var(--text-primary);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+/* SECTIONS */
+.section {
+  padding: 100px 8%;
+  position: relative;
+}
+
+.section + .section { border-top: 1px solid var(--border); }
+
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 900;
+  margin-bottom: 20px;
+  line-height: 1.15;
+}
+
+.section-intro {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  max-width: 700px;
+  margin-bottom: 50px;
+}
+
+/* PILLAR CARDS */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.pillar-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 36px 30px;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.pillar-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-3px);
+}
+
+.pillar-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+.pillar-card:nth-child(1)::before { background: var(--accent); }
+.pillar-card:nth-child(2)::before { background: var(--red); }
+.pillar-card:nth-child(3)::before { background: var(--green); }
+.pillar-card:nth-child(4)::before { background: var(--blue); }
+.pillar-card:nth-child(5)::before { background: var(--purple); }
+
+.pillar-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--accent-subtle);
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  line-height: 1;
+}
+
+.pillar-card:nth-child(2) .pillar-number { color: rgba(196,92,92,0.12); }
+.pillar-card:nth-child(3) .pillar-number { color: rgba(92,196,122,0.12); }
+.pillar-card:nth-child(4) .pillar-number { color: rgba(92,142,196,0.12); }
+.pillar-card:nth-child(5) .pillar-number { color: rgba(154,109,215,0.12); }
+
+.pillar-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+  display: inline-block;
+}
+
+.pillar-card:nth-child(2) .pillar-tag { color: var(--red); }
+.pillar-card:nth-child(3) .pillar-tag { color: var(--green); }
+.pillar-card:nth-child(4) .pillar-tag { color: var(--blue); }
+.pillar-card:nth-child(5) .pillar-tag { color: var(--purple); }
+
+.pillar-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.pillar-desc {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+
+.pillar-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.topic-tag {
+  background: var(--accent-subtle);
+  color: var(--text-secondary);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.5px;
+}
+
+/* FORMAT BLOCKS */
+.formats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.format-block {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 32px 28px;
+  transition: all 0.3s ease;
+}
+
+.format-block:hover {
+  border-color: var(--border-strong);
+}
+
+.format-icon {
+  font-size: 2rem;
+  margin-bottom: 16px;
+}
+
+.format-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.format-freq {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.format-desc {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* SCRIPT/CONTENT BLOCKS */
+.content-example {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.content-example-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.content-example-header:hover { background: var(--bg-card-hover); }
+
+.content-example-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.content-example-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.content-example-body {
+  padding: 28px;
+  display: none;
+}
+
+.content-example.open .content-example-body { display: block; }
+
+.script-line {
+  margin-bottom: 16px;
+  padding-left: 16px;
+  border-left: 2px solid var(--border);
+}
+
+.script-line.hook { border-left-color: var(--red); }
+.script-line.story { border-left-color: var(--accent); }
+.script-line.turn { border-left-color: var(--green); }
+.script-line.cta { border-left-color: var(--blue); }
+
+.script-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.script-line.hook .script-label { color: var(--red); }
+.script-line.story .script-label { color: var(--accent); }
+.script-line.turn .script-label { color: var(--green); }
+.script-line.cta .script-label { color: var(--blue); }
+
+.script-text {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+/* FRAMEWORK BLOCKS */
+.framework {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 36px 32px;
+  margin-bottom: 30px;
+}
+
+.framework-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.framework-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.framework-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fw-step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.fw-step-marker {
+  min-width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent-subtle);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.fw-step-content h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.fw-step-content p {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+/* CALENDAR TABLE */
+.calendar-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.calendar-table th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-align: left;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.calendar-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  vertical-align: top;
+}
+
+.calendar-table tr:hover td { background: var(--accent-subtle); }
+
+.cal-day {
+  font-weight: 700;
+  color: var(--text-primary);
+  min-width: 60px;
+}
+
+.cal-format {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--accent-subtle);
+  color: var(--accent);
+  display: inline-block;
+}
+
+.cal-format.reel { background: rgba(196,92,92,0.1); color: var(--red); }
+.cal-format.carousel { background: rgba(92,142,196,0.1); color: var(--blue); }
+.cal-format.story { background: rgba(92,196,122,0.1); color: var(--green); }
+.cal-format.static { background: rgba(154,109,215,0.1); color: var(--purple); }
+
+/* TON DE VOZ */
+.voice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.voice-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.voice-do { border-color: rgba(92,196,122,0.3); }
+.voice-dont { border-color: rgba(196,92,92,0.3); }
+
+.voice-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.voice-do .voice-label { color: var(--green); }
+.voice-dont .voice-label { color: var(--red); }
+
+.voice-item p {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-style: italic;
+}
+
+/* STORYTELLING FRAMEWORKS */
+.story-framework {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.story-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 24px;
+}
+
+.story-card-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.story-card-use {
+  font-size: 0.82rem;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.story-step {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.story-step-num {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 20px;
+}
+
+.story-step-text {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+/* METRICS */
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.metric-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  text-align: center;
+}
+
+.metric-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.metric-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* QUOTE BLOCK */
+.quote-block {
+  border-left: 3px solid var(--accent);
+  padding: 24px 28px;
+  background: var(--accent-subtle);
+  border-radius: 0 12px 12px 0;
+  margin: 30px 0;
+}
+
+.quote-block p {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.quote-block cite {
+  display: block;
+  margin-top: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-style: normal;
+  letter-spacing: 1px;
+}
+
+/* TOGGLE */
+.toggle-arrow {
+  color: var(--text-muted);
+  transition: transform 0.3s ease;
+  font-size: 1.2rem;
+}
+
+.content-example.open .toggle-arrow { transform: rotate(90deg); }
+
+/* FOOTER */
+.doc-footer {
+  padding: 60px 8%;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.doc-footer p {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+}
+
+/* SPREADSHEET SECTION */
+.spreadsheet-container {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-card);
+}
+
+.spreadsheet-toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.spreadsheet-toolbar input[type="text"] {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 16px;
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  flex: 1;
+  min-width: 200px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.spreadsheet-toolbar input[type="text"]:focus {
+  border-color: var(--accent);
+}
+
+.spreadsheet-toolbar input[type="text"]::placeholder {
+  color: var(--text-muted);
+}
+
+.ss-btn {
+  background: var(--accent);
+  color: var(--bg-primary);
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.ss-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+.ss-btn.secondary {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--border);
+}
+
+.ss-btn.secondary:hover { border-color: var(--accent); }
+
+.ss-btn.danger {
+  background: transparent;
+  color: var(--red);
+  border: 1px solid rgba(196,92,92,0.3);
+}
+
+.ss-btn.danger:hover { border-color: var(--red); }
+
+.ss-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1100px;
+}
+
+.ss-table thead th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-align: left;
+  padding: 14px 12px;
+  border-bottom: 2px solid var(--border-strong);
+  background: var(--bg-secondary);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.ss-table thead th:hover { color: var(--text-primary); }
+.ss-table thead th .sort-icon { margin-left: 4px; opacity: 0.4; }
+.ss-table thead th.sorted .sort-icon { opacity: 1; }
+
+.ss-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+
+.ss-table tbody tr:hover { background: rgba(200,162,78,0.04); }
+
+.ss-table td {
+  padding: 12px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  vertical-align: top;
+  max-width: 300px;
+}
+
+.ss-table td.ss-num {
+  color: var(--text-muted);
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  width: 40px;
+}
+
+.ss-pilar-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 6px;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.ss-pilar-badge.vendas { background: rgba(200,162,78,0.1); color: var(--accent); }
+.ss-pilar-badge.lideranca { background: rgba(196,92,92,0.1); color: var(--red); }
+.ss-pilar-badge.bastidores { background: rgba(92,196,122,0.1); color: var(--green); }
+.ss-pilar-badge.emocional { background: rgba(92,142,196,0.1); color: var(--blue); }
+.ss-pilar-badge.conversao { background: rgba(154,109,215,0.1); color: var(--purple); }
+
+.ss-format-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 6px;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.ss-format-badge.estatico { background: rgba(154,109,215,0.1); color: var(--purple); }
+.ss-format-badge.reel { background: rgba(196,92,92,0.1); color: var(--red); }
+.ss-format-badge.carrossel { background: rgba(92,142,196,0.1); color: var(--blue); }
+.ss-format-badge.stories { background: rgba(92,196,122,0.1); color: var(--green); }
+
+.ss-title-cell {
+  color: var(--text-primary) !important;
+  font-weight: 600;
+  font-size: 0.92rem !important;
+}
+
+.ss-cta-cell { color: var(--accent) !important; font-style: italic; }
+
+/* MODAL */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay.active { display: flex; }
+
+.modal {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 700px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 40px;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.modal-close:hover { color: var(--text-primary); }
+
+.modal h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.3s;
+  line-height: 1.5;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--accent);
+}
+
+.form-group textarea { resize: vertical; min-height: 80px; }
+
+.form-group select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239a968e' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.form-group select option {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 30px;
+  justify-content: flex-end;
+}
+
+.ss-counter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  padding: 10px 0;
+}
+
+.ss-counter span { color: var(--accent); font-weight: 700; }
+
+.ss-filter-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.ss-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.ss-pill:hover { border-color: var(--accent); color: var(--text-secondary); }
+.ss-pill.active { background: var(--accent-subtle); border-color: var(--accent); color: var(--accent); }
+
+.ss-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: all 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .section { padding: 60px 6%; }
+  .hero { padding: 40px 6%; }
+  .hero-meta { flex-direction: column; gap: 20px; }
+  .pillars-grid, .formats-grid, .story-framework { grid-template-columns: 1fr; }
+  .calendar-table { font-size: 0.82rem; }
+  .calendar-table th, .calendar-table td { padding: 10px 8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <div class="hero-label">Documento Estratégico — Linha Editorial Completa</div>
+  <h1>A Voz que<br>Transforma <em>Vendas</em><br>em Legado</h1>
+  <p class="hero-sub">Linha editorial para posicionamento de autoridade, geração de leads qualificados e construção de marca pessoal — baseada em storytelling, copywriting avançado e growth marketing.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span>5</span>
+      Pilares de conteúdo
+    </div>
+    <div class="hero-meta-item">
+      <span>4</span>
+      Formatos estratégicos
+    </div>
+    <div class="hero-meta-item">
+      <span>20+</span>
+      Roteiros prontos
+    </div>
+    <div class="hero-meta-item">
+      <span>∞</span>
+      Combinações por mês
+    </div>
+  </div>
+</section>
+
+<!-- ==================== POSICIONAMENTO CENTRAL ==================== -->
+<section class="section fade-in">
+  <div class="section-label">01 — Posicionamento</div>
+  <h2 class="section-title">A Narrativa Central</h2>
+  <p class="section-intro">Antes de qualquer conteúdo, todo post precisa servir a uma única promessa de marca. Aqui está a arquitetura narrativa que sustenta toda a comunicação.</p>
+
+  <div class="quote-block">
+    <p>"Eu não ensino teoria de vendas. Eu transformo a forma como você se conecta com pessoas — e isso muda tudo: seu faturamento, sua liderança, sua vida."</p>
+    <cite>— Posicionamento central da marca pessoal</cite>
+  </div>
+
+  <div class="framework">
+    <div class="framework-title">Arquétipos de Comunicação</div>
+    <div class="framework-sub">Alternância estratégica entre 3 personas</div>
+    <div class="framework-steps">
+      <div class="fw-step">
+        <div class="fw-step-marker">1</div>
+        <div class="fw-step-content">
+          <h4>O Mentor Provocador</h4>
+          <p>Abre loops mentais. Desafia crenças sobre vendas, liderança e sucesso. Usa perguntas retóricas que incomodam. Tom direto, cortante, sem meias palavras. Exemplo: "Você não tem problema de vendas. Você tem problema de coragem."</p>
+        </div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-step-marker">2</div>
+        <div class="fw-step-content">
+          <h4>O Estrategista que Viveu</h4>
+          <p>Storytelling pesado. Compartilha bastidores reais — os fracassos, os "nãos", as viradas. Traz a bagagem Carnegie e a experiência com milhares de pessoas treinadas. Humaniza e cria identificação profunda com o seguidor.</p>
+        </div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-step-marker">3</div>
+        <div class="fw-step-content">
+          <h4>O Professor de Elite</h4>
+          <p>Entrega frameworks, metodologias, passo a passo com profundidade técnica. Mostra que por trás da inspiração existe ciência. Posiciona como referência que domina o assunto — não só motiva, ensina de verdade.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PILARES DE CONTEÚDO ==================== -->
+<section class="section fade-in">
+  <div class="section-label">02 — Pilares Editoriais</div>
+  <h2 class="section-title">Os 5 Territórios de Conteúdo</h2>
+  <p class="section-intro">Cada pilar serve a um objetivo estratégico diferente no funil. A proporção ideal de conteúdo está calibrada para gerar autoridade (topo) e converter em leads (meio e fundo).</p>
+
+  <div class="pillars-grid">
+
+    <div class="pillar-card">
+      <div class="pillar-number">01</div>
+      <div class="pillar-tag">40% do conteúdo</div>
+      <h3 class="pillar-name">Vendas como Filosofia de Vida</h3>
+      <p class="pillar-desc">Reposicionar vendas como habilidade humana essencial — não como técnica manipuladora. Conectar venda com empatia, escuta ativa, inteligência emocional. Aqui mora a autoridade máxima: ele não é "mais um coach de vendas", é alguém que entende a psicologia por trás de cada negociação.</p>
+      <div class="pillar-topics">
+        <span class="topic-tag">Neurovendas</span>
+        <span class="topic-tag">Escuta ativa</span>
+        <span class="topic-tag">Objeções</span>
+        <span class="topic-tag">Rapport avançado</span>
+        <span class="topic-tag">Fechamento</span>
+        <span class="topic-tag">Follow-up</span>
+        <span class="topic-tag">Método Carnegie</span>
+      </div>
+    </div>
+
+    <div class="pillar-card">
+      <div class="pillar-number">02</div>
+      <div class="pillar-tag">25% do conteúdo</div>
+      <h3 class="pillar-name">Liderança que Forma Líderes</h3>
+      <p class="pillar-desc">Conteúdo para gestores, donos de empresa e líderes de equipe comercial. O diferencial: ele não fala de liderança genérica — fala de liderar times de venda sob pressão, bater meta formando gente, criar cultura de resultado com humanidade.</p>
+      <div class="pillar-topics">
+        <span class="topic-tag">Gestão de equipe</span>
+        <span class="topic-tag">Feedback</span>
+        <span class="topic-tag">Cultura comercial</span>
+        <span class="topic-tag">Delegação</span>
+        <span class="topic-tag">Motivação real</span>
+        <span class="topic-tag">Meta + propósito</span>
+      </div>
+    </div>
+
+    <div class="pillar-card">
+      <div class="pillar-number">03</div>
+      <div class="pillar-tag">15% do conteúdo</div>
+      <h3 class="pillar-name">Bastidores & Prova Social</h3>
+      <p class="pillar-desc">O Be Talks, treinamentos, mentorias, eventos. Não é "olha meu evento" — é storytelling dos bastidores: a tensão antes de subir no palco, o depoimento de um aluno que virou gerente, o momento exato em que alguém chorou de insight num treinamento.</p>
+      <div class="pillar-topics">
+        <span class="topic-tag">Be Talks</span>
+        <span class="topic-tag">Depoimentos</span>
+        <span class="topic-tag">Bastidores</span>
+        <span class="topic-tag">Momentos reais</span>
+        <span class="topic-tag">Antes e depois</span>
+      </div>
+    </div>
+
+    <div class="pillar-card">
+      <div class="pillar-number">04</div>
+      <div class="pillar-tag">10% do conteúdo</div>
+      <h3 class="pillar-name">Inteligência Emocional Aplicada</h3>
+      <p class="pillar-desc">O grande diferencial competitivo dele. Conectar inteligência emocional com resultado em vendas e liderança — não como papo motivacional, mas como ferramenta prática. Isso atrai um público mais amplo e gera compartilhamentos massivos.</p>
+      <div class="pillar-topics">
+        <span class="topic-tag">Autoconhecimento</span>
+        <span class="topic-tag">Regulação emocional</span>
+        <span class="topic-tag">Empatia</span>
+        <span class="topic-tag">Resiliência</span>
+        <span class="topic-tag">Mentalidade</span>
+      </div>
+    </div>
+
+    <div class="pillar-card">
+      <div class="pillar-number">05</div>
+      <div class="pillar-tag">10% do conteúdo</div>
+      <h3 class="pillar-name">Conteúdo de Conversão Direta</h3>
+      <p class="pillar-desc">Posts de oferta, abertura de turma, lista de espera, depoimentos-venda. Usa técnicas de copywriting pesadas: urgência real, escassez legítima, ancoragem de preço, prova social empilhada. Nunca mais de 10% — o excesso mata a autoridade.</p>
+      <div class="pillar-topics">
+        <span class="topic-tag">Lançamento</span>
+        <span class="topic-tag">Lista de espera</span>
+        <span class="topic-tag">Mentoria</span>
+        <span class="topic-tag">Inscrições</span>
+        <span class="topic-tag">Urgência</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== TOM DE VOZ ==================== -->
+<section class="section fade-in">
+  <div class="section-label">03 — Tom de Voz</div>
+  <h2 class="section-title">Como Ele Soa — Sempre</h2>
+  <p class="section-intro">O tom de voz é o DNA da marca. Cada conteúdo precisa soar como uma conversa entre um mentor respeitado e alguém que ele quer ver crescer — nunca como um guru inacessível.</p>
+
+  <div class="voice-grid">
+    <div class="voice-item voice-do">
+      <div class="voice-label">✓ Faz assim</div>
+      <p>"Você já perdeu uma venda porque falou demais? Eu perdi. E aprendi uma coisa que a Carnegie me ensinou na prática..."</p>
+    </div>
+    <div class="voice-item voice-do">
+      <div class="voice-label">✓ Faz assim</div>
+      <p>"3 sinais de que seu time de vendas está no piloto automático — e como resetar em 7 dias."</p>
+    </div>
+    <div class="voice-item voice-dont">
+      <div class="voice-label">✗ Nunca assim</div>
+      <p>"Olá! Hoje vou falar sobre um tema muito importante: a liderança. A liderança é fundamental..."</p>
+    </div>
+    <div class="voice-item voice-dont">
+      <div class="voice-label">✗ Nunca assim</div>
+      <p>"🚀 Bora crescer juntos! 💪 Arrasta pra cima e muda sua vida! 🔥🔥🔥"</p>
+    </div>
+    <div class="voice-item voice-do">
+      <div class="voice-label">✓ Faz assim</div>
+      <p>"O vendedor mediano pergunta 'posso te ajudar?'. O vendedor de elite pergunta 'o que tá tirando seu sono hoje?'"</p>
+    </div>
+    <div class="voice-item voice-dont">
+      <div class="voice-label">✗ Nunca assim</div>
+      <p>"Confira as 10 dicas de vendas para alavancar seus resultados. Dica 1: Seja proativo..."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FRAMEWORKS DE STORYTELLING ==================== -->
+<section class="section fade-in">
+  <div class="section-label">04 — Motor Criativo</div>
+  <h2 class="section-title">Frameworks de Storytelling</h2>
+  <p class="section-intro">Cada conteúdo segue uma estrutura narrativa. Não é "inspiração" — é engenharia de atenção. Estes são os 4 frameworks que rotacionam entre si em toda a produção.</p>
+
+  <div class="story-framework">
+
+    <div class="story-card">
+      <div class="story-card-name">GANCHO → FERIDA → VIRADA → LIÇÃO</div>
+      <div class="story-card-use">Melhor para: Reels de 60-90s e carrosséis de storytelling</div>
+      <div class="story-step"><span class="story-step-num">G</span><span class="story-step-text"><strong>Gancho:</strong> Frase que interrompe o scroll. Provocação, dado chocante ou confissão pessoal. Máximo 7 palavras.</span></div>
+      <div class="story-step"><span class="story-step-num">F</span><span class="story-step-text"><strong>Ferida:</strong> Momento de vulnerabilidade real. A dor que o público vive mas não verbaliza. Cria identificação imediata.</span></div>
+      <div class="story-step"><span class="story-step-num">V</span><span class="story-step-text"><strong>Virada:</strong> O insight, o momento de ruptura. O que mudou tudo. Sempre ancorado numa experiência vivida, nunca em teoria.</span></div>
+      <div class="story-step"><span class="story-step-num">L</span><span class="story-step-text"><strong>Lição:</strong> Framework ensinável. O público sai com algo aplicável naquele dia. Termina com CTA suave ou pergunta aberta.</span></div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-card-name">CONTRASTE BRUTAL</div>
+      <div class="story-card-use">Melhor para: Posts estáticos e reels curtos (30s)</div>
+      <div class="story-step"><span class="story-step-num">1</span><span class="story-step-text"><strong>O Comum:</strong> Mostra o que todo mundo faz/pensa/acredita. Normaliza a dor ou o erro.</span></div>
+      <div class="story-step"><span class="story-step-num">2</span><span class="story-step-text"><strong>O Elite:</strong> Mostra o contraponto radical. O que os melhores fazem diferente. Cria gap de desejo.</span></div>
+      <div class="story-step"><span class="story-step-num">3</span><span class="story-step-text"><strong>A Ponte:</strong> Ensina como ir do ponto A ao B. Posiciona ele como o caminho.</span></div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-card-name">ESPELHO INVERTIDO</div>
+      <div class="story-card-use">Melhor para: Carrosséis educativos de 7-10 slides</div>
+      <div class="story-step"><span class="story-step-num">1</span><span class="story-step-text"><strong>Espelho:</strong> Descreve uma situação que o seguidor vive com tanta precisão que ele pensa "ele tá falando de mim".</span></div>
+      <div class="story-step"><span class="story-step-num">2</span><span class="story-step-text"><strong>Inversão:</strong> Mostra que a causa real do problema é o oposto do que a pessoa imagina.</span></div>
+      <div class="story-step"><span class="story-step-num">3</span><span class="story-step-text"><strong>Reconstrução:</strong> Framework ou método de 3-5 passos para resolver. Cada passo é um slide.</span></div>
+      <div class="story-step"><span class="story-step-num">4</span><span class="story-step-text"><strong>Prova:</strong> Caso real de alguém que aplicou. Fecha com convite para aprofundamento.</span></div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-card-name">CONFISSÃO DE AUTORIDADE</div>
+      <div class="story-card-use">Melhor para: Reels longos (2-3min) e stories sequenciais</div>
+      <div class="story-step"><span class="story-step-num">1</span><span class="story-step-text"><strong>Confissão:</strong> Admite um erro, fracasso ou crença antiga que foi provada errada. Quebra a armadura.</span></div>
+      <div class="story-step"><span class="story-step-num">2</span><span class="story-step-text"><strong>Contexto:</strong> Situa quando e onde aconteceu. Detalhes sensoriais: o cheiro do escritório, o barulho do telefone, a cara do cliente.</span></div>
+      <div class="story-step"><span class="story-step-num">3</span><span class="story-step-text"><strong>Aprendizado:</strong> O princípio que nasceu daquela derrota. Conecta com a expertise Carnegie.</span></div>
+      <div class="story-step"><span class="story-step-num">4</span><span class="story-step-text"><strong>Convocação:</strong> Não é CTA — é convite. "Se isso fez sentido pra você, me conta nos comentários qual foi a sua maior derrota em vendas."</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== FORMATOS ==================== -->
+<section class="section fade-in">
+  <div class="section-label">05 — Formatos e Frequência</div>
+  <h2 class="section-title">Cada Formato, Uma Função</h2>
+  <p class="section-intro">Nenhum formato existe por existir. Cada um tem um papel no funil e uma mecânica de engajamento diferente.</p>
+
+  <div class="formats-grid">
+
+    <div class="format-block">
+      <div class="format-icon">🎬</div>
+      <div class="format-name">Reels (Talking Head)</div>
+      <div class="format-freq">3-4x por semana — Formato principal</div>
+      <div class="format-desc">Ele olha na câmera, fala direto, sem roteiro decorado. O segredo: os primeiros 1.5 segundos decidem tudo. Sempre abre com uma frase-gancho que incomoda ou surpreende. Iluminação quente, fundo neutro ou ambiente real (escritório, palco, backstage). Duração ideal: 30-90 segundos. Legendas sempre — 85% assiste sem som. Corte seco a cada 3-5 segundos nos trechos de gancho para manter ritmo.</div>
+    </div>
+
+    <div class="format-block">
+      <div class="format-icon">📑</div>
+      <div class="format-name">Carrosséis Educativos</div>
+      <div class="format-freq">2x por semana — Pilar de salvamentos</div>
+      <div class="format-desc">7-10 slides. Slide 1 = capa que funciona como gancho visual (tipografia forte, pergunta provocativa ou dado chocante). Slides 2-8 = conteúdo denso, 1 ideia por slide, frases curtas, hierarquia visual clara. Slide final = CTA para salvar + compartilhar + link na bio. Design: fundo escuro, tipografia grande, ícones mínimos. Sem poluição visual.</div>
+    </div>
+
+    <div class="format-block">
+      <div class="format-icon">📌</div>
+      <div class="format-name">Posts Estáticos</div>
+      <div class="format-freq">2-3x por semana — Pilar de compartilhamento</div>
+      <div class="format-desc">Frases de impacto com copywriting na legenda. O design é minimalista: tipografia editorial, fundo escuro ou texturizado. A legenda NUNCA é "concordam?". A legenda é um micro-storytelling de 3-5 linhas que expande a frase, adiciona contexto e termina com pergunta genuína ou provocação. Estes são os posts que viralizam por compartilhamento nos stories.</div>
+    </div>
+
+    <div class="format-block">
+      <div class="format-icon">📱</div>
+      <div class="format-name">Stories Estratégicos</div>
+      <div class="format-freq">Diário — 5-8 stories/dia — Pilar de proximidade</div>
+      <div class="format-desc">Não é "bom dia" genérico. Sequência narrativa com começo, meio e fim todo dia. Segunda = bastidores. Terça = enquete/caixinha sobre vendas. Quarta = mini-aula em stories (3-4 stories direto). Quinta = social proof (prints, resultados). Sexta = reflexão + CTA para conteúdo do feed. Sábado = lifestyle + humanização. Usa stickers estrategicamente: enquete para gerar interação, countdown para eventos, link para conversão.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== ROTEIROS EXEMPLO ==================== -->
+<section class="section fade-in">
+  <div class="section-label">06 — Banco de Roteiros</div>
+  <h2 class="section-title">Conteúdos Prontos para Produzir</h2>
+  <p class="section-intro">Cada roteiro já segue os frameworks, o tom de voz e a estrutura de copywriting definidos. Clique para expandir e ver a estrutura completa.</p>
+
+  <!-- REEL 1 -->
+  <div class="content-example" onclick="this.classList.toggle('open')">
+    <div class="content-example-header">
+      <span class="content-example-title">Reel: "A pergunta que separa vendedores bons de vendedores extraordinários"</span>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <span class="content-example-badge">Reel 60s</span>
+        <span class="toggle-arrow">›</span>
+      </div>
+    </div>
+    <div class="content-example-body">
+      <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:20px;">Framework: Contraste Brutal · Pilar: Vendas como Filosofia · Arquétipo: Mentor Provocador</p>
+      <div class="script-line hook">
+        <div class="script-label">Gancho (0-3s)</div>
+        <div class="script-text">"Todo vendedor mediano faz a mesma pergunta. E é exatamente por isso que ele é mediano." [Pausa. Olhar direto na câmera.]</div>
+      </div>
+      <div class="script-line story">
+        <div class="script-label">O Comum (3-15s)</div>
+        <div class="script-text">"Quando o cliente diz 'vou pensar', o vendedor comum pergunta: 'posso te ligar semana que vem?'. Ele acha que tá fazendo follow-up. Na real, tá dando permissão pro cliente sumir."</div>
+      </div>
+      <div class="script-line turn">
+        <div class="script-label">O Elite (15-40s)</div>
+        <div class="script-text">"O vendedor de elite pergunta: 'O que exatamente você precisa pensar? É sobre o investimento, o timing ou você ainda não viu valor suficiente?' Essa pergunta faz três coisas: mostra que você é seguro, identifica a objeção real e dá ao cliente permissão pra ser honesto. Eu treinei mais de [X] vendedores na Dale Carnegie. Os que mais vendem são os que não têm medo da resposta."</div>
+      </div>
+      <div class="script-line cta">
+        <div class="script-label">CTA (40-60s)</div>
+        <div class="script-text">"Qual é a objeção que mais te trava? Me conta nos comentários que eu gravo um vídeo só sobre ela." [Texto na tela: SALVA PRA USAR NA PRÓXIMA REUNIÃO]</div>
+      </div>
+      <p style="color:var(--text-muted);font-size:0.82rem;margin-top:20px;font-style:italic;">Legenda: Expande com micro-história real de um aluno que aplicou a técnica. Termina com "Quer aprender mais técnicas como essa? Link na bio."</p>
+    </div>
+  </div>
+
+  <!-- REEL 2 -->
+  <div class="content-example" onclick="this.classList.toggle('open')">
+    <div class="content-example-header">
+      <span class="content-example-title">Reel: "Eu fui demitido. E foi a melhor coisa que aconteceu."</span>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <span class="content-example-badge">Reel 90s</span>
+        <span class="toggle-arrow">›</span>
+      </div>
+    </div>
+    <div class="content-example-body">
+      <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:20px;">Framework: Confissão de Autoridade · Pilar: Bastidores & Prova Social · Arquétipo: O Estrategista que Viveu</p>
+      <div class="script-line hook">
+        <div class="script-label">Confissão (0-5s)</div>
+        <div class="script-text">"Eu já fui mandado embora. [Pausa.] Não por incompetência — por arrogância." [Corte seco.]</div>
+      </div>
+      <div class="script-line story">
+        <div class="script-label">Contexto (5-40s)</div>
+        <div class="script-text">"Eu era bom em vendas. Tão bom que achava que não precisava de ninguém. Liderava uma equipe e tratava as pessoas como peças num tabuleiro. Batia meta todo mês. E todo mês alguém pedia demissão. Até que meu gestor me chamou e disse: 'Você vende, mas você destrói.' Aquele dia eu saí daquela sala com uma caixa de papelão nas mãos e uma certeza: eu não sabia nada sobre liderar."</div>
+      </div>
+      <div class="script-line turn">
+        <div class="script-label">Aprendizado (40-70s)</div>
+        <div class="script-text">"Foi aí que eu busquei a Carnegie. Não pra aprender a vender mais — pra aprender a ser humano dentro de uma operação comercial. E a lição mais dolorosa foi simples: resultados sem pessoas são passageiros. Pessoas com propósito constroem resultados que duram."</div>
+      </div>
+      <div class="script-line cta">
+        <div class="script-label">Convocação (70-90s)</div>
+        <div class="script-text">"Se você lidera um time e sente que tá perdendo gente boa... talvez o problema não seja a equipe. [Pausa.] Me manda um DM. Vamos conversar."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARROSSEL 1 -->
+  <div class="content-example" onclick="this.classList.toggle('open')">
+    <div class="content-example-header">
+      <span class="content-example-title">Carrossel: "5 frases que matam vendas (e o que falar no lugar)"</span>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <span class="content-example-badge">Carrossel 8 slides</span>
+        <span class="toggle-arrow">›</span>
+      </div>
+    </div>
+    <div class="content-example-body">
+      <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:20px;">Framework: Espelho Invertido · Pilar: Vendas como Filosofia · Arquétipo: Professor de Elite</p>
+      <div class="script-line hook">
+        <div class="script-label">Slide 1 — Capa</div>
+        <div class="script-text">Tipografia grande: "5 FRASES QUE MATAM VENDAS" / Subtítulo: "e o que vendedores de elite falam no lugar" / Design escuro, lettering impactante.</div>
+      </div>
+      <div class="script-line story">
+        <div class="script-label">Slides 2-6 — Conteúdo</div>
+        <div class="script-text">Cada slide: coluna esquerda em vermelho "O que você diz" vs coluna direita em dourado "O que funciona". Exemplo: ❌ "Posso te ajudar?" → ✅ "O que te trouxe aqui hoje?" / ❌ "O preço é esse" → ✅ "O investimento é X, e aqui está o que ele representa em retorno" / ❌ "Vou ser sincero com você" → ✅ [elimina a frase — toda frase que anuncia sinceridade planta dúvida]</div>
+      </div>
+      <div class="script-line turn">
+        <div class="script-label">Slide 7 — A Inversão</div>
+        <div class="script-text">"O problema nunca é o que você fala. É o que o cliente SENTE quando você fala. Vendas é transferência de emoção, não de informação." — Assinatura com logo Ser Desenvolvimento Humano.</div>
+      </div>
+      <div class="script-line cta">
+        <div class="script-label">Slide 8 — CTA</div>
+        <div class="script-text">"Salva esse carrossel. Manda pro teu time de vendas. E se quiser ir mais fundo, link na bio." / Ícones de salvar e compartilhar destacados.</div>
+      </div>
+      <p style="color:var(--text-muted);font-size:0.82rem;margin-top:20px;font-style:italic;">Legenda: Storytelling de uma situação real em que ele ouviu uma dessas frases. 3-5 linhas + "Qual dessas você já usou? Comenta com o número."</p>
+    </div>
+  </div>
+
+  <!-- STATIC 1 -->
+  <div class="content-example" onclick="this.classList.toggle('open')">
+    <div class="content-example-header">
+      <span class="content-example-title">Post Estático: "Ninguém compra de quem parece desesperado."</span>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <span class="content-example-badge">Estático</span>
+        <span class="toggle-arrow">›</span>
+      </div>
+    </div>
+    <div class="content-example-body">
+      <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:20px;">Framework: Contraste Brutal · Pilar: Inteligência Emocional · Arquétipo: Mentor Provocador</p>
+      <div class="script-line hook">
+        <div class="script-label">Visual</div>
+        <div class="script-text">Fundo escuro texturizado. Tipografia serifada grande: "NINGUÉM COMPRA DE QUEM PARECE DESESPERADO." Sutil marca d'água do logo. Estética editorial — parece capa de revista, não post de Canva.</div>
+      </div>
+      <div class="script-line story">
+        <div class="script-label">Legenda (Micro-storytelling)</div>
+        <div class="script-text">"Eu vi um vendedor perder uma conta de R$ 200 mil num almoço. Não porque o produto era ruim. Porque ele mandou 3 mensagens antes do café chegar. O cliente sentiu o desespero. E desespero repele. O melhor vendedor da sala era o que parecia que não precisava vender nada. Não porque ele não se importava — porque ele confiava tanto no que oferecia que não precisava pressionar. Inteligência emocional em vendas não é 'ser calmo'. É saber que a sua energia fecha ou mata o negócio antes da primeira palavra."</div>
+      </div>
+      <div class="script-line cta">
+        <div class="script-label">CTA da legenda</div>
+        <div class="script-text">"Você já viu isso acontecer? Conta aqui."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORIES -->
+  <div class="content-example" onclick="this.classList.toggle('open')">
+    <div class="content-example-header">
+      <span class="content-example-title">Sequência de Stories: "A história do 'não' que virou o maior contrato da minha carreira"</span>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <span class="content-example-badge">Stories 6 seq.</span>
+        <span class="toggle-arrow">›</span>
+      </div>
+    </div>
+    <div class="content-example-body">
+      <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:20px;">Framework: Gancho → Ferida → Virada → Lição · Pilar: Vendas como Filosofia · Arquétipo: O Estrategista que Viveu</p>
+      <div class="script-line hook">
+        <div class="script-label">Story 1 — Gancho</div>
+        <div class="script-text">Fundo preto, texto branco grande: "Eu ouvi o 'NÃO' mais humilhante da minha vida profissional." / Sticker: Enquete "Já ouviu um não que doeu?" Sim / Sim demais</div>
+      </div>
+      <div class="script-line story">
+        <div class="script-label">Stories 2-3 — Ferida</div>
+        <div class="script-text">Ele falando direto na câmera, luz quente, close. Conta o contexto: qual era o cliente, quanto tempo ele tinha preparado, como ele entrou na sala confiante e saiu destruído. Detalhes sensoriais: "Eu lembro que tava chovendo quando saí do prédio e eu nem abri o guarda-chuva."</div>
+      </div>
+      <div class="script-line turn">
+        <div class="script-label">Stories 4-5 — Virada</div>
+        <div class="script-text">"6 meses depois o mesmo cliente me ligou. Sabe por quê? Porque na hora do não, eu não fui embora com raiva. Eu perguntei: 'O que eu precisaria fazer diferente pra você dizer sim um dia?' Ele nunca esqueceu essa pergunta." / Sticker: barra de reação "🔥"</div>
+      </div>
+      <div class="script-line cta">
+        <div class="script-label">Story 6 — Lição + CTA</div>
+        <div class="script-text">Texto na tela: "O 'não' de hoje é o 'sim' de amanhã — se você souber perguntar direito." / Sticker: Caixinha de perguntas "Qual foi o 'não' mais difícil que você já ouviu?"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REEL 3 -->
+  <div class="content-example" onclick="this.classList.toggle('open')">
+    <div class="content-example-header">
+      <span class="content-example-title">Reel: "O método da Carnegie que ninguém ensina no Brasil"</span>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <span class="content-example-badge">Reel 60s</span>
+        <span class="toggle-arrow">›</span>
+      </div>
+    </div>
+    <div class="content-example-body">
+      <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:20px;">Framework: Espelho Invertido · Pilar: Vendas como Filosofia · Arquétipo: Professor de Elite</p>
+      <div class="script-line hook">
+        <div class="script-label">Gancho (0-3s)</div>
+        <div class="script-text">"Existe um método da Carnegie que não tá em nenhum livro. Eu aprendi ao vivo, treinando gente de verdade." [Pausa dramática.]</div>
+      </div>
+      <div class="script-line story">
+        <div class="script-label">Espelho (3-15s)</div>
+        <div class="script-text">"Você já tentou aplicar aquelas 'regras de ouro' do Dale Carnegie e sentiu que não funcionou? Que as pessoas continuaram resistindo? Você não tá errado. A maioria aplica errado porque lê o livro como receita — e não como filosofia."</div>
+      </div>
+      <div class="script-line turn">
+        <div class="script-label">Inversão + Método (15-50s)</div>
+        <div class="script-text">"O princípio mais poderoso que eu vi funcionar em mais de 10 anos não é 'sorrir' ou 'lembrar o nome'. É genuinamente se interessar pelo mundo do outro antes de apresentar o seu. Parece simples, mas quase ninguém faz de verdade. Porque requer uma coisa rara: silêncio. Quando você para de pensar na sua próxima frase e realmente escuta o que o outro tá dizendo, acontece algo: a pessoa abaixa a guarda. E venda, liderança, qualquer influência real começa quando a guarda cai."</div>
+      </div>
+      <div class="script-line cta">
+        <div class="script-label">CTA (50-60s)</div>
+        <div class="script-text">"Quer entender essa filosofia a fundo? Eu abri [X] vagas pra mentoria. Link na bio." [Texto na tela: LINK NA BIO]</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARROSSEL 2 -->
+  <div class="content-example" onclick="this.classList.toggle('open')">
+    <div class="content-example-header">
+      <span class="content-example-title">Carrossel: "O Funil Emocional: como fechar vendas sem parecer que tá vendendo"</span>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <span class="content-example-badge">Carrossel 10 slides</span>
+        <span class="toggle-arrow">›</span>
+      </div>
+    </div>
+    <div class="content-example-body">
+      <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:20px;">Framework: Espelho Invertido · Pilar: Inteligência Emocional Aplicada · Arquétipo: Professor de Elite</p>
+      <div class="script-line hook">
+        <div class="script-label">Slide 1 — Capa</div>
+        <div class="script-text">"O FUNIL EMOCIONAL" em tipografia bold. Subtítulo: "A técnica que vendedores de elite usam — e que não tem nada a ver com script." Fundo escuro, detalhe dourado.</div>
+      </div>
+      <div class="script-line story">
+        <div class="script-label">Slide 2 — O Espelho</div>
+        <div class="script-text">"Você decora pitch, estuda objeção, prepara proposta... e na hora H, o cliente diz 'vou pensar'. Por quê? Porque você vendeu pro cérebro dele. Mas quem decide é o coração."</div>
+      </div>
+      <div class="script-line turn">
+        <div class="script-label">Slides 3-8 — O Método (1 etapa por slide)</div>
+        <div class="script-text">Etapa 1: CONEXÃO → Primeiros 90 segundos — pergunte sobre a pessoa, não sobre o negócio. / Etapa 2: ESPELHAMENTO → Reflita a emoção, não a informação. "Parece que isso te frustra" > "Entendi". / Etapa 3: DOR REVELADA → Faça a pergunta que o cliente não espera: "Se nada mudar nos próximos 6 meses, o que acontece?" / Etapa 4: VISÃO DE FUTURO → Pinte o cenário resolvido antes de apresentar a solução. / Etapa 5: ANCORAGEM → O preço vem depois do valor percebido. Nunca antes. / Etapa 6: MICRO-COMPROMISSO → Não peça "sim" grande. Peça "sim" pequeno: "faz sentido avançar pra próxima etapa?"</div>
+      </div>
+      <div class="script-line cta">
+        <div class="script-label">Slides 9-10 — Prova + CTA</div>
+        <div class="script-text">Slide 9: "Esse método ajudou [X aluno] a fechar R$ [valor] em [tempo]. Não porque ele ficou mais 'agressivo'. Porque ele ficou mais humano." / Slide 10: "Salva. Compartilha com seu time. E se quiser aplicar isso com acompanhamento, a mentoria tá com vagas abertas. Link na bio."</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ==================== CALENDÁRIO SEMANAL ==================== -->
+<section class="section fade-in">
+  <div class="section-label">07 — Calendário Semanal</div>
+  <h2 class="section-title">Grade de Publicações</h2>
+  <p class="section-intro">Estrutura base para uma semana tipo. Os pilares e formatos rotacionam — o calendário garante consistência sem repetição.</p>
+
+  <table class="calendar-table">
+    <thead>
+      <tr>
+        <th>Dia</th>
+        <th>Formato</th>
+        <th>Pilar</th>
+        <th>Framework</th>
+        <th>Objetivo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="cal-day">Segunda</td>
+        <td><span class="cal-format reel">Reel</span></td>
+        <td>Vendas como Filosofia</td>
+        <td>Contraste Brutal</td>
+        <td>Alcance + autoridade</td>
+      </tr>
+      <tr>
+        <td class="cal-day">Terça</td>
+        <td><span class="cal-format carousel">Carrossel</span></td>
+        <td>Liderança</td>
+        <td>Espelho Invertido</td>
+        <td>Salvamentos + educação</td>
+      </tr>
+      <tr>
+        <td class="cal-day">Quarta</td>
+        <td><span class="cal-format static">Estático</span></td>
+        <td>Int. Emocional</td>
+        <td>Contraste Brutal</td>
+        <td>Compartilhamento viral</td>
+      </tr>
+      <tr>
+        <td class="cal-day">Quinta</td>
+        <td><span class="cal-format reel">Reel</span></td>
+        <td>Vendas como Filosofia</td>
+        <td>Confissão de Autoridade</td>
+        <td>Conexão + identificação</td>
+      </tr>
+      <tr>
+        <td class="cal-day">Sexta</td>
+        <td><span class="cal-format carousel">Carrossel</span></td>
+        <td>Vendas / Liderança</td>
+        <td>Espelho Invertido</td>
+        <td>Salvamentos + leads</td>
+      </tr>
+      <tr>
+        <td class="cal-day">Sábado</td>
+        <td><span class="cal-format static">Estático</span></td>
+        <td>Bastidores / Prova Social</td>
+        <td>Confissão de Autoridade</td>
+        <td>Humanização + confiança</td>
+      </tr>
+      <tr>
+        <td class="cal-day">Domingo</td>
+        <td><span class="cal-format reel">Reel</span></td>
+        <td>Int. Emocional</td>
+        <td>Gancho-Ferida-Virada</td>
+        <td>Engajamento + alcance</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="color:var(--text-muted);font-size:0.82rem;margin-top:20px;font-style:italic;">Stories diários seguem a grade própria: SEG bastidores / TER enquete / QUA mini-aula / QUI prova social / SEX reflexão + CTA / SÁB lifestyle / DOM recapitulação semanal.</p>
+</section>
+
+<!-- ==================== TÉCNICAS DE COPYWRITING ==================== -->
+<section class="section fade-in">
+  <div class="section-label">08 — Copywriting Aplicado</div>
+  <h2 class="section-title">Técnicas por Formato</h2>
+  <p class="section-intro">Cada formato tem regras de copy específicas. Aqui estão as técnicas que devem ser aplicadas sistematicamente em toda produção.</p>
+
+  <div class="framework">
+    <div class="framework-title">Ganchos — Biblioteca de Aberturas</div>
+    <div class="framework-sub">Rotacionar entre categorias para não repetir padrão</div>
+    <div class="framework-steps">
+      <div class="fw-step">
+        <div class="fw-step-marker">P</div>
+        <div class="fw-step-content">
+          <h4>Provocação</h4>
+          <p>"Você tá vendendo errado e nem sabe." / "Seu time não bate meta por culpa sua, líder." / "Se o seu cliente 'some', o problema é você."</p>
+        </div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-step-marker">C</div>
+        <div class="fw-step-content">
+          <h4>Confissão</h4>
+          <p>"Eu já perdi uma venda de R$ 500 mil." / "Eu fui o pior líder que você pode imaginar." / "A verdade é que eu tinha medo de ligar pra cliente."</p>
+        </div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-step-marker">D</div>
+        <div class="fw-step-content">
+          <h4>Dado Chocante</h4>
+          <p>"92% dos vendedores desistem antes da 5ª tentativa. 80% das vendas acontecem depois da 5ª." / "Líderes que dão feedback semanal retêm 3x mais talentos."</p>
+        </div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-step-marker">R</div>
+        <div class="fw-step-content">
+          <h4>Ruptura de Crença</h4>
+          <p>"O melhor vendedor da sua empresa é o que menos fala." / "Inteligência emocional não é ser calmo — é ser estratégico com suas emoções."</p>
+        </div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-step-marker">H</div>
+        <div class="fw-step-content">
+          <h4>História Imediata</h4>
+          <p>"Eram 23h, eu tava no estacionamento do shopping, e o cliente me mandou um áudio de 4 minutos." / "A melhor venda da minha vida começou com um café derrubado."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="framework">
+    <div class="framework-title">CTAs — Nunca Genéricos</div>
+    <div class="framework-sub">Cada CTA tem intenção e técnica</div>
+    <div class="framework-steps">
+      <div class="fw-step">
+        <div class="fw-step-marker">E</div>
+        <div class="fw-step-content">
+          <h4>Engajamento</h4>
+          <p>"Comenta COM se você já viveu isso." / "Qual desses erros você já cometeu? Comenta o número." / "Me conta: quando foi a última vez que um cliente te surpreendeu?"</p>
+        </div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-step-marker">S</div>
+        <div class="fw-step-content">
+          <h4>Salvamento</h4>
+          <p>"Salva pra usar na próxima reunião." / "Salva esse método — você vai precisar dele essa semana."</p>
+        </div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-step-marker">C</div>
+        <div class="fw-step-content">
+          <h4>Compartilhamento</h4>
+          <p>"Manda pro colega que vive dizendo 'o cliente sumiu'." / "Compartilha com aquele líder que precisa ouvir isso."</p>
+        </div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-step-marker">L</div>
+        <div class="fw-step-content">
+          <h4>Lead / Conversão</h4>
+          <p>"Quer ir mais fundo? Link na bio." / "Me chama no DM, vou te mandar o material completo." / "As vagas abrem terça. Quem tá na lista recebe primeiro."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MÉTRICAS ==================== -->
+<section class="section fade-in">
+  <div class="section-label">09 — Métricas de Sucesso</div>
+  <h2 class="section-title">O que Medir e Por Quê</h2>
+  <p class="section-intro">Métricas de vaidade ficam de fora. Aqui estão os KPIs que realmente indicam se a estratégia está funcionando.</p>
+
+  <div class="metrics-row">
+    <div class="metric-card">
+      <div class="metric-value">3-5%</div>
+      <div class="metric-label">Taxa de salvamento<br>(carrosséis)</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value">2-4%</div>
+      <div class="metric-label">Taxa de compartilhamento<br>(estáticos)</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value">>50%</div>
+      <div class="metric-label">Retenção nos 3s<br>(reels)</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value">5-8%</div>
+      <div class="metric-label">Taxa de resposta<br>(stories)</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value">+20%</div>
+      <div class="metric-label">Crescimento de DMs<br>mês a mês</div>
+    </div>
+  </div>
+
+  <div class="quote-block" style="margin-top:40px;">
+    <p>"Se o conteúdo não gera conversa no DM, ele está gerando aplausos — não negócios. Aplausos não pagam boleto."</p>
+    <cite>— Princípio editorial #1</cite>
+  </div>
+</section>
+
+<!-- ==================== REGRAS DE OURO ==================== -->
+<section class="section fade-in">
+  <div class="section-label">10 — Mandamentos</div>
+  <h2 class="section-title">10 Regras Inegociáveis</h2>
+  <p class="section-intro">Coladas na parede da produção. Qualquer conteúdo que violar uma dessas regras não vai ao ar.</p>
+
+  <div class="framework">
+    <div class="framework-steps">
+      <div class="fw-step">
+        <div class="fw-step-marker">1</div>
+        <div class="fw-step-content"><h4>Gancho mata conteúdo bom.</h4><p>Se os 3 primeiros segundos forem genéricos, o melhor conteúdo do mundo morre. O gancho é 60% do sucesso.</p></div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-step-marker">2</div>
+        <div class="fw-step-content"><h4>Toda frase precisa de tensão.</h4><p>Cada linha de roteiro precisa fazer o seguidor querer a próxima. Se uma frase pode ser deletada sem perda, delete.</p></div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-step-marker">3</div>
+        <div class="fw-step-content"><h4>Experiência própria > teoria alheia.</h4><p>Ele viveu. Ele treinou. Ele tem histórias reais. Nunca usar exemplos genéricos quando existe uma história pessoal equivalente.</p></div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-step-marker">4</div>
+        <div class="fw-step-content"><h4>Carnegie é diferencial — use com frequência, não com preguiça.</h4><p>Não basta dizer "na Carnegie eu aprendi". Tem que mostrar o que, como e o impacto que isso teve. É a prova de autoridade suprema.</p></div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-step-marker">5</div>
+        <div class="fw-step-content"><h4>Zero emojis desnecessários. Zero clichês.</h4><p>"Bora", "🚀", "arrasta pra cima", "foco na meta" — proibidos. A marca é premium, não pop.</p></div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-step-marker">6</div>
+        <div class="fw-step-content"><h4>Cada conteúdo tem UM objetivo.</h4><p>Ou é alcance, ou é engajamento, ou é conversão. Nunca os três. Conteúdo que tenta tudo não consegue nada.</p></div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-step-marker">7</div>
+        <div class="fw-step-content"><h4>Vulnerabilidade é estratégia — não fraqueza.</h4><p>Confessar erros e fracassos posiciona ele como humano e acessível. Mas toda vulnerabilidade precisa terminar com aprendizado. Nunca com autopiedade.</p></div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-step-marker">8</div>
+        <div class="fw-step-content"><h4>CTA contextual, nunca jogado.</h4><p>O call to action precisa ser a conclusão lógica do conteúdo. Se o CTA parece "forçado", o conteúdo falhou antes.</p></div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-step-marker">9</div>
+        <div class="fw-step-content"><h4>Consistência > viralização.</h4><p>1 conteúdo viral sem sequência morre em 48h. 5 conteúdos bons por semana durante 90 dias criam autoridade irreversível.</p></div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-step-marker">10</div>
+        <div class="fw-step-content"><h4>O conteúdo serve a pessoa que assiste — não ao ego de quem posta.</h4><p>Antes de publicar: "quem assiste isso sai melhor do que entrou?" Se a resposta for não, refaz.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PLANILHA INTERATIVA ==================== -->
+<section class="section fade-in" id="planilha-section">
+  <div class="section-label">11 — Banco de Conteúdos</div>
+  <h2 class="section-title">Planilha Editorial Interativa</h2>
+  <p class="section-intro">Todos os 30 posts mapeados + possibilidade de adicionar, editar, filtrar e reorganizar. Sua central de produção de conteúdo.</p>
+
+  <div class="spreadsheet-toolbar">
+    <input type="text" id="ss-search" placeholder="Buscar por título, CTA, pilar...">
+    <button class="ss-btn" onclick="openModal()">+ Novo Conteúdo</button>
+    <button class="ss-btn secondary" onclick="exportCSV()">Exportar CSV</button>
+  </div>
+
+  <div class="ss-filter-pills" id="ss-filters">
+    <button class="ss-pill active" data-filter="all" onclick="filterPosts(this,'all')">Todos</button>
+    <button class="ss-pill" data-filter="pilar-vendas" onclick="filterPosts(this,'pilar-vendas')">Vendas</button>
+    <button class="ss-pill" data-filter="pilar-lideranca" onclick="filterPosts(this,'pilar-lideranca')">Liderança</button>
+    <button class="ss-pill" data-filter="pilar-emocional" onclick="filterPosts(this,'pilar-emocional')">Int. Emocional</button>
+    <button class="ss-pill" data-filter="pilar-bastidores" onclick="filterPosts(this,'pilar-bastidores')">Bastidores</button>
+    <button class="ss-pill" data-filter="pilar-conversao" onclick="filterPosts(this,'pilar-conversao')">Conversão</button>
+    <span style="color:var(--text-muted);padding:0 6px;">|</span>
+    <button class="ss-pill" data-filter="fmt-estatico" onclick="filterPosts(this,'fmt-estatico')">Estático</button>
+    <button class="ss-pill" data-filter="fmt-reel" onclick="filterPosts(this,'fmt-reel')">Reel</button>
+    <button class="ss-pill" data-filter="fmt-carrossel" onclick="filterPosts(this,'fmt-carrossel')">Carrossel</button>
+    <button class="ss-pill" data-filter="fmt-stories" onclick="filterPosts(this,'fmt-stories')">Stories</button>
+  </div>
+
+  <div class="ss-counter" id="ss-counter"></div>
+
+  <div class="spreadsheet-container">
+    <table class="ss-table" id="ss-table">
+      <thead>
+        <tr>
+          <th style="width:40px">#</th>
+          <th onclick="sortTable('pilar')">Pilar <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable('formato')">Formato <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable('imagem')">Ideia de Imagem <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable('titulo')">Título <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable('linha')">Linha Fina <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable('cta')">CTA <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable('framework')">Framework <span class="sort-icon">↕</span></th>
+          <th style="width:80px">Ações</th>
+        </tr>
+      </thead>
+      <tbody id="ss-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- MODAL ADD/EDIT -->
+<div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <h3 id="modal-title">Novo Conteúdo</h3>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Pilar</label>
+        <select id="f-pilar">
+          <option value="Vendas">Vendas como Filosofia</option>
+          <option value="Liderança">Liderança</option>
+          <option value="Int. Emocional">Inteligência Emocional</option>
+          <option value="Bastidores">Bastidores & Prova Social</option>
+          <option value="Conversão">Conversão Direta</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Formato</label>
+        <select id="f-formato">
+          <option value="Estático">Estático</option>
+          <option value="Reel">Reel</option>
+          <option value="Carrossel">Carrossel</option>
+          <option value="Stories">Stories</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Título</label>
+      <input type="text" id="f-titulo" placeholder="Frase de impacto principal do post">
+    </div>
+
+    <div class="form-group">
+      <label>Linha Fina</label>
+      <textarea id="f-linha" placeholder="Expansão do título — a ideia central em 1-2 frases"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Ideia de Imagem</label>
+      <textarea id="f-imagem" placeholder="Descrição visual: cenário, pose, iluminação, mood"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>CTA (Call to Action)</label>
+      <input type="text" id="f-cta" placeholder="Ação que o seguidor deve tomar">
+    </div>
+
+    <div class="form-group">
+      <label>Framework</label>
+      <select id="f-framework">
+        <option value="Contraste Brutal">Contraste Brutal</option>
+        <option value="Ruptura de Crença">Ruptura de Crença</option>
+        <option value="Confissão">Confissão de Autoridade</option>
+        <option value="Provocação">Provocação</option>
+        <option value="Dado Chocante">Dado Chocante</option>
+        <option value="História Imediata">História Imediata</option>
+        <option value="Prova Social">Prova Social</option>
+        <option value="Escassez Real">Escassez Real</option>
+        <option value="Gancho-Ferida-Virada">Gancho → Ferida → Virada → Lição</option>
+        <option value="Espelho Invertido">Espelho Invertido</option>
+        <option value="Confissão + Oferta">Confissão + Oferta</option>
+      </select>
+    </div>
+
+    <div class="modal-actions">
+      <button class="ss-btn secondary" onclick="closeModal()">Cancelar</button>
+      <button class="ss-btn" id="modal-save" onclick="savePost()">Salvar Conteúdo</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<div class="doc-footer">
+  <p>Linha Editorial — Ser Desenvolvimento Humano & Be Talks — Documento Estratégico — 2026</p>
+</div>
+
+<script>
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ===================== SPREADSHEET ENGINE =====================
+let posts = [
+  {pilar:"Vendas",formato:"Estático",imagem:"Ele de terno, braços cruzados, fundo escuro com iluminação lateral dramática. Expressão séria, olhar direto na câmera.",titulo:"Ninguém compra de quem parece desesperado.",linha:"A energia que você transmite fecha ou mata o negócio antes da primeira palavra. Desespero repele. Confiança atrai.",cta:"Você já viu um negócio morrer por ansiedade? Conta aqui.",framework:"Contraste Brutal"},
+  {pilar:"Vendas",formato:"Estático",imagem:"Close no rosto dele com a mão no queixo, pensativo. Fundo desfocado de escritório. Preto e branco com detalhe dourado na tipografia.",titulo:"O vendedor que mais fecha é o que menos fala.",linha:"Escuta ativa não é ficar em silêncio esperando sua vez. É ouvir o que o cliente não está dizendo.",cta:"Salva e aplica na próxima reunião.",framework:"Ruptura de Crença"},
+  {pilar:"Vendas",formato:"Estático",imagem:"Foto dele num palco, plateia desfocada ao fundo. Spotlight nele. Captura de movimento — mão gesticulando.",titulo:"Você não perde vendas por preço. Perde por falta de valor percebido.",linha:"O cliente nunca acha caro quando entende o que está perdendo sem você. Preço é sintoma. Valor é causa.",cta:"Marca aquele colega que vive reclamando de preço.",framework:"Contraste Brutal"},
+  {pilar:"Vendas",formato:"Estático",imagem:"Tela dividida ao meio: lado esquerdo escuro com 'MEDIANO', lado direito iluminado com 'ELITE'. Ele ao centro.",titulo:"A pergunta que separa vendedores bons de extraordinários.",linha:"'Posso te ligar semana que vem?' é permissão pra sumir. 'O que exatamente te trava?' é coragem de fechar.",cta:"Qual objeção mais te trava? Comenta aqui que eu aprofundo.",framework:"Contraste Brutal"},
+  {pilar:"Vendas",formato:"Estático",imagem:"Foto artística de um telefone sobre uma mesa vazia. Iluminação quente, tom cinematográfico. Tipografia editorial sobreposta.",titulo:"Follow-up não é insistência. É estratégia.",linha:"92% dos vendedores desistem antes da 5ª tentativa. 80% das vendas acontecem depois da 5ª. Faça as contas.",cta:"Salva esse dado. Você vai precisar dele.",framework:"Dado Chocante"},
+  {pilar:"Vendas",formato:"Estático",imagem:"Ele sentado numa cadeira, postura relaxada mas autoritária. Fundo texturizado escuro. Iluminação Rembrandt.",titulo:"Vender não é convencer. É conectar.",linha:"O dia que eu parei de tentar convencer clientes e comecei a entender a dor deles, meu faturamento triplicou.",cta:"Me conta: você vende ou você conecta?",framework:"Confissão"},
+  {pilar:"Vendas",formato:"Estático",imagem:"Imagem minimalista: fundo preto, apenas as palavras em tipografia serifada grande, dourada. Sem foto — só texto editorial.",titulo:"Objeção não é rejeição. É pedido de mais informação.",linha:"Quando o cliente diz 'vou pensar', ele está dizendo 'ainda não vi motivo suficiente'. O problema é seu, não dele.",cta:"Compartilha com seu time de vendas.",framework:"Ruptura de Crença"},
+  {pilar:"Vendas",formato:"Estático",imagem:"Foto dele de costas, olhando uma janela panorâmica com cidade ao fundo. Silhueta contra a luz. Mood reflexivo.",titulo:"O 'não' de hoje é o 'sim' de amanhã — se você souber perguntar.",linha:"A diferença entre um vendedor comum e um vendedor de elite é o que ele faz nos 5 minutos depois de ouvir não.",cta:"Já transformou um 'não' em 'sim'? Conta a história aqui.",framework:"Confissão"},
+  {pilar:"Vendas",formato:"Estático",imagem:"Macro de duas mãos num aperto — close extremo, fundo escuro, textura granulada. Estética fotojornalismo premium.",titulo:"Toda venda é uma transferência de emoção.",linha:"Você não vende produto. Você vende a versão do futuro que seu cliente quer viver. Se ele não sente, ele não compra.",cta:"Salva esse post. Lê de novo antes da próxima reunião.",framework:"Ruptura de Crença"},
+  {pilar:"Vendas",formato:"Estático",imagem:"Ele escrevendo num quadro branco. Foto natural, não posada. Captura de bastidor real de treinamento.",titulo:"O pitch perfeito não existe. A escuta perfeita, sim.",linha:"Eu já vi vendedor com o melhor pitch do mundo perder pra um cara que só soube fazer a pergunta certa na hora certa.",cta:"Qual foi a melhor pergunta que já te fizeram numa venda? Comenta.",framework:"História Imediata"},
+  {pilar:"Vendas",formato:"Estático",imagem:"Split screen: metade com relógio (urgência) e metade com café (paciência). Contraste visual forte. Tipografia bold.",titulo:"Urgência real vende. Pressão artificial espanta.",linha:"O cliente sente quando a urgência é fabricada. A verdadeira escassez vem do valor, não do countdown.",cta:"Manda pra aquele vendedor que vive inventando urgência.",framework:"Contraste Brutal"},
+  {pilar:"Vendas",formato:"Estático",imagem:"Foto dele com microfone na mão, boca aberta no meio de uma frase, plateia reagindo. Energia alta, cor quente.",titulo:"Se o cliente 'some', o problema começou antes do orçamento.",linha:"Quando alguém desaparece depois da proposta, o erro não foi no preço. Foi na conexão que você não construiu antes.",cta:"Concorda? Comenta SIM. Discorda? Me convence.",framework:"Provocação"},
+  {pilar:"Liderança",formato:"Estático",imagem:"Ele de pé numa mesa de reunião vazia. Cadeiras ao redor. Iluminação dramática de cima. Solidão da liderança.",titulo:"Líder que não forma líderes está formando dependentes.",linha:"Seu time não precisa de você pra funcionar. Se precisa, você não é líder — é muleta.",cta:"Marca um líder que precisa ouvir isso.",framework:"Provocação"},
+  {pilar:"Liderança",formato:"Estático",imagem:"Close nas mãos dele segurando uma caneta sobre um caderno aberto. Foco seletivo. Mood íntimo, consultivo.",titulo:"Feedback não é bronca. É investimento.",linha:"Líderes que dão feedback semanal retêm 3x mais talentos. Os que esperam a avaliação anual perdem os melhores.",cta:"Com que frequência você dá feedback real? Comenta.",framework:"Dado Chocante"},
+  {pilar:"Liderança",formato:"Estático",imagem:"Foto de grupo em treinamento, ele no centro facilitando. Todos engajados. Foto real, não stock.",titulo:"Resultado sem gente é passageiro. Gente com propósito constrói legado.",linha:"Eu já bati toda meta e perdi todo o time. Aprendi que número sem cultura é castelo de areia.",cta:"Já viveu isso? Me conta.",framework:"Confissão"},
+  {pilar:"Liderança",formato:"Estático",imagem:"Imagem conceitual: xadrez — um rei caído e peões de pé. Fundo escuro, iluminação pontual. Metáfora visual forte.",titulo:"O líder mais perigoso é o que confunde autoridade com poder.",linha:"Poder faz a equipe obedecer. Autoridade faz a equipe querer seguir. Um depende do cargo. O outro, do caráter.",cta:"Compartilha com quem lidera equipe.",framework:"Contraste Brutal"},
+  {pilar:"Liderança",formato:"Estático",imagem:"Ele caminhando num corredor longo, de costas. Perspectiva que diminui a figura dele. Humildade visual.",titulo:"O dia que eu parei de ser o melhor vendedor do time e virei o melhor treinador.",linha:"A transição de vendedor pra líder é a mais difícil que existe. Porque você tem que trocar o aplauso pelo bastidor.",cta:"Se você lidera time comercial, salva esse post.",framework:"Confissão"},
+  {pilar:"Liderança",formato:"Estático",imagem:"Texto puro editorial: fundo preto, tipografia branca serifada enorme. Uma palavra por linha. Impacto visual máximo.",titulo:"Meta sem significado é só número.",linha:"Antes de cobrar meta do time, responda: eles sabem POR QUÊ estão correndo? Propósito move mais que comissão.",cta:"Me conta: seu time sabe o porquê?",framework:"Provocação"},
+  {pilar:"Liderança",formato:"Estático",imagem:"Foto dele ao lado de participantes de treinamento. Sorriso genuíno. Momento real de celebração pós-evento.",titulo:"Cultura comercial não se constrói com discurso. Se constrói com exemplo.",linha:"Eu cansei de ver líder que cobra pontualidade e chega atrasado. Que pede empatia e humilha em reunião. Cultura é espelho.",cta:"Marca aquele líder que é exemplo de verdade.",framework:"Provocação"},
+  {pilar:"Liderança",formato:"Estático",imagem:"Ele sozinho numa sala de treinamento vazia antes do evento começar. Cadeiras vazias, ele preparando material. Bastidor puro.",titulo:"A solidão da liderança é real. E ninguém te prepara pra ela.",linha:"Tem dias que ser líder é tomar a decisão que ninguém quer tomar, dar a notícia que ninguém quer dar, e ir pra casa sozinho com o peso. E tá tudo bem.",cta:"Se você se sentiu representado, comenta 🤝",framework:"Confissão"},
+  {pilar:"Int. Emocional",formato:"Estático",imagem:"Retrato dele em preto e branco, expressão contemplativa. Grain pesado na foto. Estética de revista de negócios clássica.",titulo:"Inteligência emocional não é ser calmo. É ser estratégico com o que você sente.",linha:"O vendedor que controla suas emoções não as esconde — ele escolhe quando e como usá-las a seu favor.",cta:"Salva pra reler num dia difícil.",framework:"Ruptura de Crença"},
+  {pilar:"Int. Emocional",formato:"Estático",imagem:"Imagem conceitual: espelho rachado com reflexo nítido. Metáfora de autoconhecimento. Fundo escuro, luz pontual.",titulo:"Você não muda resultados mudando técnicas. Muda mudando quem você é.",linha:"A maioria busca a próxima estratégia milagrosa. Os que realmente crescem buscam a próxima versão de si mesmos.",cta:"Me conta: o que você mudou em você esse ano?",framework:"Ruptura de Crença"},
+  {pilar:"Int. Emocional",formato:"Estático",imagem:"Foto minimalista: ele de olhos fechados, respirando. Momento real de preparação antes de subir num palco.",titulo:"A venda mais importante que você faz todo dia é pra si mesmo.",linha:"Antes de convencer qualquer cliente, você precisa se convencer de que merece estar naquela sala. Autoconfiança não é arrogância — é preparo.",cta:"Compartilha com quem precisa ouvir isso hoje.",framework:"Confissão"},
+  {pilar:"Int. Emocional",formato:"Estático",imagem:"Fundo escuro com textura de concreto. Tipografia manuscrita grande: como se tivesse sido escrito à mão num muro. Raw, autêntico.",titulo:"Resiliência não é aguentar calado. É aprender enquanto dói.",linha:"Eu já quis desistir. Mais de uma vez. O que me manteve não foi motivação — foi clareza do que eu queria construir.",cta:"Se tá num momento difícil, me manda DM. Vamos conversar.",framework:"Confissão"},
+  {pilar:"Bastidores",formato:"Estático",imagem:"Foto real de um evento Be Talks lotado. Plateia engajada, ele no palco. Captação profissional com blur artístico.",titulo:"Isso aqui não é palestra. É transformação ao vivo.",linha:"Cada edição do Be Talks eu vejo gente que entrou descrente e saiu com clareza. O networking certo muda o jogo inteiro.",cta:"Próximo Be Talks: link na bio.",framework:"História Imediata"},
+  {pilar:"Bastidores",formato:"Estático",imagem:"Print de mensagem real de aluno (com autorização) + foto do aluno. Depoimento visual autêntico. Moldura editorial.",titulo:"Ele chegou sem saber abordar cliente. Hoje lidera uma equipe de 12.",linha:"Não é sobre o método. É sobre o que a pessoa faz com o método. Meu trabalho é mostrar o caminho. A caminhada é dela.",cta:"Quer resultados assim? Link na bio.",framework:"Prova Social"},
+  {pilar:"Bastidores",formato:"Estático",imagem:"Foto nos bastidores: ele ajustando o microfone, concentrado, 5 minutos antes de entrar no palco. Momento íntimo e real.",titulo:"O que ninguém vê antes do palco.",linha:"Toda vez que eu subo pra falar, eu lembro do primeiro dia que travei na frente de 8 pessoas. Medo não some. Você só aprende a liderar com ele.",cta:"Comenta 🔥 se isso te inspirou.",framework:"Confissão"},
+  {pilar:"Conversão",formato:"Estático",imagem:"Design premium: fundo escuro, tipografia dourada, logo Ser Desenvolvimento Humano centralizado. Estética de convite VIP.",titulo:"Mentoria com vagas limitadas. Não é pra todo mundo.",linha:"Eu seleciono quem entra. Porque resultado exige compromisso — e eu só invisto meu tempo em quem tá pronto.",cta:"Vagas abertas. Link na bio.",framework:"Escassez Real"},
+  {pilar:"Conversão",formato:"Estático",imagem:"Colagem editorial: fotos de diferentes turmas, resultados, prints de depoimentos. Mosaico visual de prova social empilhada.",titulo:"+2.000 pessoas transformadas. Seu time pode ser o próximo.",linha:"Treinamentos corporativos, mentorias individuais e o Be Talks. Três formatos, um objetivo: resultado que se sustenta.",cta:"Agenda uma conversa. Link na bio.",framework:"Prova Social"},
+  {pilar:"Conversão",formato:"Estático",imagem:"Foto dele sentado numa mesa, de frente pra câmera. Postura aberta, receptiva. Como se fosse o início de uma mentoria. Acolhedor e profissional.",titulo:"Se vendas tá travando, o problema não é técnica. É o que vem antes.",linha:"Eu criei um método que começa pelo que ninguém ensina: quem você é enquanto vende. A mentoria Ser é pra quem quer ir fundo.",cta:"Me chama no DM. Vou te explicar como funciona.",framework:"Confissão + Oferta"}
+];
+
+let editingIndex = null;
+let currentFilter = 'all';
+let currentSearch = '';
+let sortKey = null;
+let sortAsc = true;
+
+function pilarClass(p) {
+  const map = {'Vendas':'vendas','Liderança':'lideranca','Bastidores':'bastidores','Int. Emocional':'emocional','Conversão':'conversao'};
+  return map[p] || 'vendas';
+}
+
+function formatoClass(f) {
+  const map = {'Estático':'estatico','Reel':'reel','Carrossel':'carrossel','Stories':'stories'};
+  return map[f] || 'estatico';
+}
+
+function matchesFilter(post) {
+  if (currentFilter === 'all') return true;
+  if (currentFilter.startsWith('pilar-')) {
+    const pc = pilarClass(post.pilar);
+    return currentFilter === 'pilar-' + pc;
+  }
+  if (currentFilter.startsWith('fmt-')) {
+    const fc = formatoClass(post.formato);
+    return currentFilter === 'fmt-' + fc;
+  }
+  return true;
+}
+
+function matchesSearch(post) {
+  if (!currentSearch) return true;
+  const s = currentSearch.toLowerCase();
+  return [post.pilar, post.formato, post.titulo, post.linha, post.cta, post.framework, post.imagem]
+    .some(v => v.toLowerCase().includes(s));
+}
+
+function renderTable() {
+  const tbody = document.getElementById('ss-body');
+  let filtered = posts.map((p, i) => ({...p, _idx: i})).filter(p => matchesFilter(p) && matchesSearch(p));
+
+  if (sortKey) {
+    filtered.sort((a, b) => {
+      const va = a[sortKey].toLowerCase();
+      const vb = b[sortKey].toLowerCase();
+      return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+    });
+  }
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="9" class="ss-empty">Nenhum conteúdo encontrado com esse filtro.</td></tr>';
+  } else {
+    tbody.innerHTML = filtered.map((p, vi) => `
+      <tr>
+        <td class="ss-num">${vi + 1}</td>
+        <td><span class="ss-pilar-badge ${pilarClass(p.pilar)}">${p.pilar}</span></td>
+        <td><span class="ss-format-badge ${formatoClass(p.formato)}">${p.formato}</span></td>
+        <td style="font-size:0.82rem;color:var(--text-muted);max-width:180px;">${p.imagem}</td>
+        <td class="ss-title-cell">${p.titulo}</td>
+        <td>${p.linha}</td>
+        <td class="ss-cta-cell">${p.cta}</td>
+        <td style="font-size:0.82rem;">${p.framework}</td>
+        <td style="white-space:nowrap;">
+          <button class="ss-btn secondary" style="padding:6px 10px;font-size:0.75rem;margin-bottom:4px;" onclick="editPost(${p._idx})">Editar</button>
+          <button class="ss-btn danger" style="padding:6px 10px;font-size:0.75rem;" onclick="deletePost(${p._idx})">×</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  const total = posts.length;
+  const shown = filtered.length;
+  const counts = {};
+  posts.forEach(p => { counts[p.formato] = (counts[p.formato]||0) + 1; });
+  document.getElementById('ss-counter').innerHTML = `
+    Mostrando <span>${shown}</span> de <span>${total}</span> conteúdos
+    &nbsp;·&nbsp; ${Object.entries(counts).map(([k,v]) => `${v} ${k}${v>1?'s':''}`).join(' · ')}
+  `;
+}
+
+function filterPosts(btn, filter) {
+  currentFilter = filter;
+  document.querySelectorAll('.ss-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  renderTable();
+}
+
+function sortTable(key) {
+  if (sortKey === key) { sortAsc = !sortAsc; }
+  else { sortKey = key; sortAsc = true; }
+  document.querySelectorAll('.ss-table thead th').forEach(th => th.classList.remove('sorted'));
+  renderTable();
+}
+
+document.getElementById('ss-search').addEventListener('input', function() {
+  currentSearch = this.value;
+  renderTable();
+});
+
+function openModal(index) {
+  editingIndex = index !== undefined ? index : null;
+  const modal = document.getElementById('modal-overlay');
+  document.getElementById('modal-title').textContent = editingIndex !== null ? 'Editar Conteúdo' : 'Novo Conteúdo';
+  document.getElementById('modal-save').textContent = editingIndex !== null ? 'Salvar Alterações' : 'Adicionar Conteúdo';
+
+  if (editingIndex !== null) {
+    const p = posts[editingIndex];
+    document.getElementById('f-pilar').value = p.pilar;
+    document.getElementById('f-formato').value = p.formato;
+    document.getElementById('f-titulo').value = p.titulo;
+    document.getElementById('f-linha').value = p.linha;
+    document.getElementById('f-imagem').value = p.imagem;
+    document.getElementById('f-cta').value = p.cta;
+    document.getElementById('f-framework').value = p.framework;
+  } else {
+    document.getElementById('f-pilar').value = 'Vendas';
+    document.getElementById('f-formato').value = 'Estático';
+    document.getElementById('f-titulo').value = '';
+    document.getElementById('f-linha').value = '';
+    document.getElementById('f-imagem').value = '';
+    document.getElementById('f-cta').value = '';
+    document.getElementById('f-framework').value = 'Contraste Brutal';
+  }
+
+  modal.classList.add('active');
+  setTimeout(() => document.getElementById('f-titulo').focus(), 100);
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('active');
+  editingIndex = null;
+}
+
+function savePost() {
+  const data = {
+    pilar: document.getElementById('f-pilar').value,
+    formato: document.getElementById('f-formato').value,
+    titulo: document.getElementById('f-titulo').value.trim(),
+    linha: document.getElementById('f-linha').value.trim(),
+    imagem: document.getElementById('f-imagem').value.trim(),
+    cta: document.getElementById('f-cta').value.trim(),
+    framework: document.getElementById('f-framework').value
+  };
+
+  if (!data.titulo) { document.getElementById('f-titulo').style.borderColor = 'var(--red)'; return; }
+
+  if (editingIndex !== null) {
+    posts[editingIndex] = data;
+  } else {
+    posts.push(data);
+  }
+
+  closeModal();
+  renderTable();
+}
+
+function editPost(idx) { openModal(idx); }
+
+function deletePost(idx) {
+  if (confirm('Remover "' + posts[idx].titulo.substring(0, 40) + '..."?')) {
+    posts.splice(idx, 1);
+    renderTable();
+  }
+}
+
+function exportCSV() {
+  const headers = ['Pilar','Formato','Ideia de Imagem','Título','Linha Fina','CTA','Framework'];
+  const escape = v => '"' + String(v).replace(/"/g, '""') + '"';
+  const rows = [headers.join(';')];
+  posts.forEach(p => {
+    rows.push([p.pilar, p.formato, p.imagem, p.titulo, p.linha, p.cta, p.framework].map(escape).join(';'));
+  });
+  const bom = '\uFEFF';
+  const blob = new Blob([bom + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'banco-conteudos-editorial.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// Keyboard shortcuts
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'Enter' && document.getElementById('modal-overlay').classList.contains('active')) {
+    if (e.target.tagName !== 'TEXTAREA') savePost();
+  }
+});
+
+// Init
+renderTable();
+</script>
+
+</body>
+</html>
